@@ -51,7 +51,9 @@ export default function Header() {
  const otherLocale = locale === 'en' ? 'ru' : 'en';
  const ruPath = locale === 'en' ? (pathname.replace(/^\/en(?=\/|$)/, '') || '/') : pathname;
  const slug = ruPath.match(/^\/projects\/([^/]+)/)?.[1];
- const targetRuPath = slug && !getProject(slug, otherLocale) ? '/' : ruPath;
+ // Pages that exist only in Russian (e.g. the bakery ERP landing) send the switcher to the English homepage.
+ const ruOnly = ruPath === '/erp-dlya-pekarni';
+ const targetRuPath = ruOnly || (slug && !getProject(slug, otherLocale)) ? '/' : ruPath;
  const switchHref = otherLocale === 'en' ? (targetRuPath === '/' ? '/en' : `/en${targetRuPath}`) : targetRuPath;
 
  return (

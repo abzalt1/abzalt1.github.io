@@ -3,7 +3,7 @@ import RootDocument from "@/components/RootDocument";
 
 const SITE_URL = "https://abzalt1.dev";
 const TITLE = "Разработка CRM, ERP и B2B-систем под ваш бизнес | Abzal Tolembi";
-const DESCRIPTION = "Разрабатываю CRM, ERP и системы приёма оптовых заказов под процессы бизнеса: заказы, склад, производство, накладные, интеграции с 1С и WhatsApp. Алматы, Астана, весь Казахстан.";
+const DESCRIPTION = "Абзал Толемби: разрабатываю CRM, ERP и системы приёма оптовых заказов под процессы бизнеса: заказы, склад, производство, накладные, интеграции с 1С и WhatsApp. Алматы, Астана, весь Казахстан.";
 const SHORT_DESCRIPTION = "CRM, ERP и системы приёма оптовых заказов под процессы вашего бизнеса.";
 
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ const jsonLd = {
  "@type": "Person",
  "@id": `${SITE_URL}/#person`,
  name: "Abzal Tolembi",
- alternateName: "abzalt1",
+ alternateName: ["Абзал Толемби", "abzalt1"],
  jobTitle: "Full-stack разработчик бизнес-систем",
  url: `${SITE_URL}/`,
  sameAs: ["https://instagram.com/abzalt1.dev", "https://t.me/abzalt1"],
