@@ -17,7 +17,7 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project, isFirst, onImageClick }: ProjectCardProps) => {
     const { t, base } = useLocale();
-    const { slug, number, titleLines, category, images, tasks, cardTasks, result, link, linkLabel = t.projects.siteLabel, demoCredentials, status } = project;
+    const { slug, number, titleLines, category, images, tasks, cardTasks, result, link, linkLabel = t.projects.siteLabel, demoCredentials, status, stage } = project;
     const shownTasks = cardTasks ? cardTasks.map((i) => tasks[i]) : tasks.slice(0, CARD_TASKS);
     const hiddenCount = tasks.length - shownTasks.length;
     const [isHovered, setIsHovered] = useState(false);
@@ -41,7 +41,10 @@ const ProjectCard = ({ project, isFirst, onImageClick }: ProjectCardProps) => {
                 {status ? (
                     <span className="mt-4 inline-block px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-widest w-fit">{status}</span>
                 ) : (
-                    <p className="mt-4 text-base font-medium opacity-80 uppercase tracking-tighter font-bold underline">{category}</p>
+                    <>
+                        <p className="mt-4 text-base font-medium opacity-80 uppercase tracking-tighter font-bold underline">{category}</p>
+                        {stage && <span className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 border border-black rounded-full text-xs font-bold uppercase tracking-widest w-fit"><span className="w-2 h-2 rounded-full bg-green-500"></span>{stage}</span>}
+                    </>
                 )}
             </div>
             <div className="lg:col-span-8 p-0 flex flex-col">

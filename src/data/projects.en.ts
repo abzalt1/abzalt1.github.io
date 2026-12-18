@@ -2,7 +2,7 @@ import type { Project } from './projects';
 
 // English copy for each case. Fields left out fall back to the Russian original;
 // `stackInfo` follows the order of the project's `stack`.
-export type ProjectTranslation = Partial<Pick<Project, 'category' | 'description' | 'result' | 'tasks' | 'challenge' | 'linkLabel'>> & {
+export type ProjectTranslation = Partial<Pick<Project, 'category' | 'description' | 'result' | 'tasks' | 'challenge' | 'linkLabel' | 'stage'>> & {
     stackInfo?: string[];
 };
 
@@ -33,6 +33,33 @@ export const projectsEn: Record<string, ProjectTranslation> = {
             'Self-hosted, blue/green deploys via systemd and rate limiting in nginx.',
         ],
     },
+    'urban-origin-erp': {
+        category: 'Order management system / Garment manufacturing',
+        stage: 'Phase 1 live · phase 2 in development',
+        description: 'Order management system for a garment factory in Almaty: cost calculation, quotes, contracts and closing documents in one click, production stages, expense tracking and a link to MoySklad.',
+        result: 'A deal now lives in one app from the first estimate to the closing documents. The manager prices it from reference data instead of copying a Google Sheet, the contract, specification, invoice and waybill build themselves, the order reaches MoySklad without retyping, and production stages are tracked here instead of Asana. Phase 1 is live at the client; phase 2, money and expenses per deal, is in progress.',
+        tasks: [
+            'Costing from reference data: fabric, sewing shop, printing and trims give the unit cost, markup and price with and without VAT. Anything the app filled in itself (consumption rate, markup) is flagged, and prices can’t be approved until a person has checked it.',
+            'A PDF quote is built from the costing: the manager only adds what the calculation doesn’t have.',
+            'Documents in one click: contract, specification and supplementary agreement in Word, invoice, waybill and acceptance act in Excel. No duplicate numbers, amounts in words, two legal entities — with and without VAT.',
+            'MoySklad: a deal creates an order there with the same number, status changes go there automatically, and payments and debt are read back.',
+            'Production: stages from purchasing to delivery, owner and deadline edited right in the table, everyone has their own task list.',
+            'History: 270+ orders from MoySklad and 300+ old specifications with sketches moved over from Google Sheets. The archive is searchable, and any old sheet becomes a new deal in a couple of minutes.',
+            'Expenses: cash advanced to staff and expenses per deal; approvals and rejections reach the author in Telegram.',
+            'Mobile: the app installs to the home screen, sketches can be shot with the camera.',
+            'Security: admin, manager and production roles, two-factor sign-in, a server in Kazakhstan as personal data law requires, nightly backups with tested restores.',
+        ],
+        challenge: 'One deal lived in several places: prices were calculated in a copy of a Google Sheet, the contract and specification were typed in Word by hand (numbers and amounts in words too, with mistakes), the order was re-entered in MoySklad, and production was tracked in Asana. Repeating an old order meant hunting through 300+ specification sheets. The owner needed one app built around how the factory actually works.',
+        stackInfo: [
+            'App Router and Server Actions: UI and server logic in one app.',
+            'Linked data client → deal → items → documents, transactions and migrations in the repo.',
+            'Orders, statuses and payments with rate limiting and an exchange log.',
+            'A CRM deal is carried over into the app.',
+            'Contracts, invoices, waybills and quotes are generated on the server.',
+            'Expense notifications.',
+            'Server in Kazakhstan, automatic HTTPS, nightly backups with restic.',
+        ],
+    },
     'pastry-studio': {
         category: 'B2B portal / Food production',
         description: 'Wholesale B2B ordering portal for 70+ partner outlets: orders from a phone before the cut-off, two-way integration with the accounting system (1C), Telegram notifications and analytics.',
@@ -54,27 +81,6 @@ export const projectsEn: Record<string, ProjectTranslation> = {
             'REST API for sending orders to 1C and receiving statuses back.',
             'Automated notifications about order statuses (sent to 1C, errors).',
             'Hosting with Edge Functions and auto-deploys from GitHub.',
-        ],
-    },
-    mycook: {
-        category: 'Online store / Food delivery',
-        description: 'Food delivery store as a PWA: dish builder, address validation, phone-number discounts, Web Push and a custom CRM instead of paid services.',
-        result: 'An own online store with an admin panel instead of a monthly fee for third-party services. Customers install it on their phone like an app, build a dish in the configurator and check out delivery on the site. The order is saved to the CRM and at the same time opens in WhatsApp as a ready-made message: the customer just taps “Send”, and the manager has nothing left to clarify.',
-        tasks: [
-            'PWA: the store installs to the home screen, with pull-to-refresh and a floating cart, just like a native app.',
-            'Dish builder: modifiers with instant price recalculation.',
-            'Delivery address: suggestions and validation through an address lookup API.',
-            'Phone-number discounts: a personal discount is applied as soon as the customer enters their number.',
-            'WhatsApp orders without the Business API: the site builds a ready message with items, address and time, and the customer sends it with one tap. No monthly fee, no template approval. If the connection drops, the order is stored on the device and reaches the CRM once the internet is back.',
-            'Web Push: customers subscribe in the cart, and the admin sends promos and news straight to their phone screen, no messenger broadcasts needed.',
-            'Custom CRM: a private admin panel for orders, catalog and statuses; changes through Supabase are visible to everyone instantly.',
-        ],
-        challenge: 'Orders came in only through WhatsApp chats: the customer listed dishes, and the manager clarified the contents, address and time. The owner wanted customers to build the order on the site themselves and the manager to receive it complete, without changing the channel everyone was used to.',
-        stackInfo: [
-            'App Router, SSR and API routes for a fast app.',
-            'PostgreSQL database for the catalog and orders.',
-            'Native-like experience and push notifications.',
-            'Reliable hosting with automatic deploys from GitHub.',
         ],
     },
     'urban-origin': {

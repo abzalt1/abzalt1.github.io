@@ -16,7 +16,7 @@ import StackList from './StackList';
 export default function ProjectView({ slug }: { slug: string }) {
     const { locale, t, base } = useLocale();
     const project = getProject(slug, locale)!;
-    const { number, titleLines, category, images, tasks, result, link, linkLabel = t.projects.siteLabel, stack, challenge, testimonial } = project;
+    const { number, titleLines, category, images, tasks, result, link, linkLabel = t.projects.siteLabel, stack, challenge, testimonial, stage } = project;
     const [lightboxData, setLightboxData] = useState<{ images: string[]; index: number } | null>(null);
     const [isGalleryHovered, setIsGalleryHovered] = useState(false);
     const others = getProjects(locale).filter((p) => p.slug !== slug);
@@ -47,6 +47,7 @@ export default function ProjectView({ slug }: { slug: string }) {
                                 ))}
                             </h1>
                             <p className="mt-4 text-base font-bold uppercase tracking-tighter underline opacity-80">{category}</p>
+                            {stage && <div><span className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 border border-black rounded-full text-xs font-bold uppercase tracking-widest w-fit"><span className="w-2 h-2 rounded-full bg-green-500"></span>{stage}</span></div>}
                             <div className="flex flex-wrap items-center gap-2 md:gap-3 mt-6">
                                 {link && (
                                     <a href={link} target="_blank" className="inline-flex items-center gap-2 font-bold uppercase bg-black text-white px-4 py-2.5 md:px-6 md:py-3 text-sm md:text-base hover:opacity-80 transition-opacity rounded-full whitespace-nowrap" rel="noopener noreferrer">
