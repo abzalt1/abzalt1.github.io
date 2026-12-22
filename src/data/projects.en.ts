@@ -65,7 +65,8 @@ export const projectsEn: Record<string, ProjectTranslation> = {
         description: 'Wholesale B2B ordering portal for 70+ partner outlets: orders from a phone before the cut-off, two-way integration with the accounting system (1C), Telegram notifications and analytics.',
         result: 'Outlets place orders from their phones before the evening cut-off, every order goes straight into 1C, the accounting system, and the kitchen’s consolidated sheet builds itself. 70+ outlets order through the portal every day, and nobody re-types orders by hand anymore.',
         tasks: [
-            'Reliable delivery to 1C: orders go there automatically. If 1C doesn’t respond, the portal retries every 15 minutes, up to five times, and reports the error in Telegram.',
+            'Two-way integration with 1C: orders go there automatically and statuses come back to the portal. If 1C doesn’t respond, the portal retries every 15 minutes, up to five times, and reports the error in Telegram.',
+            'Order from a message: an outlet pastes text or an image with the order, and the portal recognizes the items and fills in the quantities. Anything it can’t match is listed separately.',
             'Rules enforced by the database: intake closes at 21:00 (22:00 in Karaganda and Temirtau), prices come from the catalog, and a second order for the same day is rejected.',
             'Order adjustments: an admin changes quantities and gives a reason, which is printed on the invoice. The corrected order goes to 1C again.',
             'Printing for the kitchen: a summary of all orders for the day, a note for the bakers, and invoices, up to four per A4 sheet.',
