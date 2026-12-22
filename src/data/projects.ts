@@ -16,6 +16,8 @@ export interface Project {
     // Short summary for <meta description> and link previews in messengers.
     description: string;
     images: string[];
+    // Screenshots show made-up data; the gallery says so under the dots.
+    demoData?: boolean;
     result: string;
     tasks: string[];
     // Indexes into `tasks` shown on the homepage card; defaults to the first three.
@@ -75,6 +77,7 @@ export const projects: Project[] = [
         stage: "Этап 1 работает · этап 2 в разработке",
         description: "Система заказов для швейного производства в Алматы: просчёт себестоимости, КП, договоры и закрывающие документы одной кнопкой, этапы производства, раскладка логотипов на плёнку, расходы через Telegram и связь с МойСкладом.",
         images: ["/uo-erp-demo1.webp", "/uo-erp-demo2.webp", "/uo-erp-demo3.webp", "/uo-erp-demo4.webp", "/uo-erp-demo5.webp"],
+        demoData: true,
         result: "Сделка ведётся в одной программе от просчёта до закрывающих документов. Цена считается по справочникам, договор, счёт и накладная собираются сами, заказ попадает в МойСклад без повторного ввода. Цех отмечает этапы здесь же, а логотипы из разных сделок программа сама раскладывает на плёнку для печати.",
         tasks: [
             "Просчёт по справочникам: ткань, цех, нанесение и фурнитура дают себестоимость, наценку и цену с НДС и без. Всё, что программа подставила сама, помечено: пока человек это не проверит, цены не утвердить.",

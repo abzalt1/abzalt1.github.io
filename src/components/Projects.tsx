@@ -17,7 +17,7 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project, isFirst, onImageClick }: ProjectCardProps) => {
     const { t, base } = useLocale();
-    const { slug, number, titleLines, category, images, tasks, cardTasks, result, link, linkLabel = t.projects.siteLabel, demoCredentials, status, stage } = project;
+    const { slug, number, titleLines, category, images, demoData, tasks, cardTasks, result, link, linkLabel = t.projects.siteLabel, demoCredentials, status, stage } = project;
     const shownTasks = cardTasks ? cardTasks.map((i) => tasks[i]) : tasks.slice(0, CARD_TASKS);
     const hiddenCount = tasks.length - shownTasks.length;
     const [isHovered, setIsHovered] = useState(false);
@@ -54,6 +54,7 @@ const ProjectCard = ({ project, isFirst, onImageClick }: ProjectCardProps) => {
                             images={images}
                             label={category.split(' / ')[0]}
                             title={titleLines.join(' ')}
+                            demoData={demoData}
                             isHovered={isHovered}
                             priority={isFirst}
                             onImageClick={onImageClick}

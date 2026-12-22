@@ -42,7 +42,7 @@ const ru = {
   },
   project: { allProjects: 'Все проекты', caseLabel: 'Кейс', challenge: 'Задача клиента', otherProjects: 'Другие проекты', titleSuffix: 'кейс' },
   stack: 'Стек проекта',
-  gallery: { hint: 'Листайте или нажимайте на края', screenshot: 'скриншот' },
+  gallery: { hint: 'Листайте или нажимайте на края', screenshot: 'скриншот', demoData: 'На снимках демоданные: настоящие клиенты и суммы конфиденциальны.' },
   contact: {
     title: 'Есть проект?',
     text: 'Напишите мне в Telegram или WhatsApp, и я бесплатно оценю сроки и стоимость разработки вашего проекта (MVP).',
@@ -98,7 +98,7 @@ const en: Dict = {
   },
   project: { allProjects: 'All projects', caseLabel: 'Case study', challenge: 'The challenge', otherProjects: 'Other projects', titleSuffix: 'case study' },
   stack: 'Tech stack',
-  gallery: { hint: 'Swipe or tap the edges', screenshot: 'screenshot' },
+  gallery: { hint: 'Swipe or tap the edges', screenshot: 'screenshot', demoData: 'Screenshots show demo data: real clients and amounts are confidential.' },
   contact: {
     title: 'Have a project?',
     text: 'Message me on Telegram or WhatsApp and I’ll estimate the timeline and cost of your MVP for free. I’m based in Kazakhstan (UTC+5), so my working day overlaps with European business hours.',
