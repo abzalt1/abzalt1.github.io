@@ -63,15 +63,15 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     'pastry-studio': {
         category: 'B2B portal / Food production',
         description: 'Wholesale B2B ordering portal for 70+ partner outlets: orders from a phone before the cut-off, two-way integration with the accounting system (1C), Telegram notifications and analytics.',
-        result: 'Outlets place orders from their phones before 21:00, every order goes straight into 1C, the accounting system, and the kitchen’s consolidated sheet builds itself. 70+ outlets order through the portal every day, and nobody re-types orders by hand anymore.',
+        result: 'Outlets place orders from their phones before the evening cut-off, every order goes straight into 1C, the accounting system, and the kitchen’s consolidated sheet builds itself. 70+ outlets order through the portal every day, and nobody re-types orders by hand anymore.',
         tasks: [
-            'Mobile ordering PWA: order intake closes at 21:00, after that the system won’t accept an order.',
-            'Two-way integration with 1C accounting: orders flow into the database automatically and statuses flow back to the portal.',
+            'Reliable delivery to 1C: orders go there automatically. If 1C doesn’t respond, the portal retries every 15 minutes, up to five times, and reports the error in Telegram.',
+            'Rules enforced by the database: intake closes at 21:00 (22:00 in Karaganda and Temirtau), prices come from the catalog, and a second order for the same day is rejected.',
+            'Order adjustments: an admin changes quantities and gives a reason, which is printed on the invoice. The corrected order goes to 1C again.',
+            'Printing for the kitchen: a summary of all orders for the day, a note for the bakers, and invoices, up to four per A4 sheet.',
+            'No developer needed: the owner adds outlets and products, sets prices by city and resets passwords.',
             'Roles and access: a barista sees their own coffee shop, a manager sees their chain of outlets, the office and admins have separate accounts.',
-            'Order adjustments: an admin can change an order only by giving a reason, which is stored in the history, so the client sees what changed and why.',
-            'Telegram notifications: managers learn about new orders and important changes instantly.',
-            'Analytics: sales filtered by period and outlet, CSV exports for accounting.',
-            'Demo mode: a separate environment for showing the portal to clients without touching the production database.',
+            'Analytics: sales by product and outlet for any period, with Excel exports for accounting.',
         ],
         challenge: 'Partner coffee shops sent their orders over WhatsApp, and collecting them from chats was a mess. Everything after that was manual: orders were re-entered into 1C, and a staff member put together the summary for the kitchen. The goal was a portal where outlets place orders themselves before the cut-off, orders go straight into 1C, and the kitchen summary is generated automatically.',
         stackInfo: [
@@ -80,7 +80,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
             'Utility-first, mobile-first styling.',
             'REST API for sending orders to 1C and receiving statuses back.',
             'Automated notifications about order statuses (sent to 1C, errors).',
-            'Hosting with Edge Functions and auto-deploys from GitHub.',
+            'Hosting and auto-deploys from GitHub.',
         ],
     },
     'urban-origin': {
