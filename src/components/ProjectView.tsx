@@ -16,7 +16,7 @@ import StackList from './StackList';
 export default function ProjectView({ slug }: { slug: string }) {
     const { locale, t, base } = useLocale();
     const project = getProject(slug, locale)!;
-    const { number, titleLines, category, images, tasks, result, link, linkLabel = t.projects.siteLabel, stack, challenge, testimonial, stage } = project;
+    const { number, titleLines, category, images, demoData, tasks, result, link, linkLabel = t.projects.siteLabel, stack, challenge, testimonial, stage } = project;
     const [lightboxData, setLightboxData] = useState<{ images: string[]; index: number } | null>(null);
     const [isGalleryHovered, setIsGalleryHovered] = useState(false);
     const others = getProjects(locale).filter((p) => p.slug !== slug);
@@ -69,6 +69,7 @@ export default function ProjectView({ slug }: { slug: string }) {
                                 priority
                                 label={category.split(' / ')[0]}
                                 title={titleLines.join(' ')}
+                                demoData={demoData}
                                 isHovered={isGalleryHovered}
                                 onImageClick={(imgs, index) => setLightboxData({ images: imgs, index })}
                             />

@@ -9,6 +9,7 @@ interface ProjectGalleryProps {
     label: string;
     // Project name, used in the screenshots' alt text.
     title?: string;
+    demoData?: boolean;
     // Autoplay runs only while the parent reports hover; leaving resets it.
     isHovered: boolean;
     // Only the gallery visible on load should fetch eagerly; the rest load on scroll.
@@ -16,7 +17,7 @@ interface ProjectGalleryProps {
     onImageClick: (images: string[], index: number) => void;
 }
 
-export default function ProjectGallery({ images, label, title, isHovered, priority = false, onImageClick }: ProjectGalleryProps) {
+export default function ProjectGallery({ images, label, title, demoData = false, isHovered, priority = false, onImageClick }: ProjectGalleryProps) {
     const { t } = useLocale();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [isAutoPlaying, setIsAutoPlaying] = useState(true);
@@ -195,6 +196,10 @@ export default function ProjectGallery({ images, label, title, isHovered, priori
                         />
                     ))}
                 </div>
+            )}
+
+            {demoData && (
+                <p className="text-center text-sm font-medium leading-snug text-black/60 text-balance">{t.gallery.demoData}</p>
             )}
         </div>
     );
