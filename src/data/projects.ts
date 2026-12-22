@@ -69,9 +69,6 @@ export const projects: Project[] = [
     },
     {
         slug: "urban-origin-erp",
-        // Hidden until the client is ready for it to be public; to show it again, drop hiddenIn,
-        // shift the numbers below by one and add it back to sitemap.xml and llms.txt.
-        hiddenIn: ["ru", "en"],
         number: "02.",
         titleLines: ["URBAN ORIGIN", "ERP"],
         category: "Система заказов / Швейное производство",
@@ -104,7 +101,7 @@ export const projects: Project[] = [
     },
     {
         slug: "pastry-studio",
-        number: "02.",
+        number: "03.",
         titleLines: ["PASTRY", "STUDIO"],
         category: "B2B-портал / Пищевое производство",
         description: "B2B-портал оптовых заказов для 70+ партнёрских точек: приём заявок до дедлайна со смартфона, двусторонняя интеграция с 1С, уведомления в Telegram и аналитика.",
@@ -131,7 +128,7 @@ export const projects: Project[] = [
     },
     {
         slug: "urban-origin",
-        number: "03.",
+        number: "04.",
         titleLines: ["URBAN", "ORIGIN"],
         category: "Лендинг / Пошив мерча",
         description: "Лендинг для производства мерча и корпоративной формы в Алматы: квиз-калькулятор заказа, каталог из 31 модели, заявки с UTM-метками в Битрикс24 и конверсии для Meta и Google Ads.",
@@ -161,7 +158,7 @@ export const projects: Project[] = [
         slug: "model-portfolio",
         // A personal site for a model doesn't fit the B2B pitch for European clients.
         hiddenIn: ["en"],
-        number: "04.",
+        number: "05.",
         titleLines: ["MODEL", "PORTFOLIO"],
         category: "Сайт-портфолио / Реклама",
         description: "Сайт-портфолио для рекламной модели на Next.js с собственной CMS, плавными анимациями и быстрой загрузкой фото и видео через Cloudflare R2.",

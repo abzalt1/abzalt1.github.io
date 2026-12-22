@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://abzalt1.dev/projects/urban-origin-erp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://abzalt1.dev/projects/pastry-studio</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -42,6 +47,11 @@
   </url>
   <url>
     <loc>https://abzalt1.dev/en/projects/fabrika-erp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://abzalt1.dev/en/projects/urban-origin-erp</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
