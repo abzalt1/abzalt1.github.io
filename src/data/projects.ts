@@ -44,7 +44,8 @@ export const projects: Project[] = [
         titleLines: ["FABRIKA", "ERP"],
         category: "ERP-система / Пищевое производство",
         description: "ERP-система для производства выпечки и готовой еды в Астане: заказы кофеен, производственный план, склад, техкарты, накладные, курьеры и маржа в реальном времени.",
-        images: ["/fabrika1.webp", "/fabrika2.webp", "/fabrika3.webp", "/fabrika4.webp", "/fabrika5.webp", "/fabrika6.webp", "/fabrika7.webp"],
+        images: ["/fabrika-demo1.webp", "/fabrika-demo2.webp", "/fabrika-demo3.webp", "/fabrika-demo4.webp", "/fabrika-demo5.webp", "/fabrika-demo6.webp", "/fabrika-demo7.webp", "/fabrika-demo8.webp"],
+        demoData: true,
         result: "Собственная ERP для цеха выпечки и готовой еды в Астане заменила Paloma и приём заказов в WhatsApp. Весь цикл — от заявки кофейни до списания муки со склада — теперь идёт в одной системе: заказы сами превращаются в план производства, ингредиенты списываются по техкартам, а владелец видит выручку, себестоимость и маржу в реальном времени.",
         tasks: [
             "Ролевая PWA-платформа: отдельные интерфейсы для управляющих кофейнями, цеха, курьеров, бухгалтера и администратора с гибкой настройкой прав доступа.",
