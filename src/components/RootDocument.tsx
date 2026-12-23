@@ -14,6 +14,8 @@ export default function RootDocument({ locale, jsonLd, children }: { locale: Loc
  return (
  <html lang={locale} className={inter.variable} suppressHydrationWarning>
  <head>
+ {/* Lets the CSS hide things for entrance animations only when JavaScript can reveal them */}
+ <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
  <link
  href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
  rel="stylesheet"

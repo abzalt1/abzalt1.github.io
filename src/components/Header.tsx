@@ -56,31 +56,30 @@ export default function Header() {
  const targetRuPath = ruOnly || (slug && !getProject(slug, otherLocale)) ? '/' : ruPath;
  const switchHref = otherLocale === 'en' ? (targetRuPath === '/' ? '/en' : `/en${targetRuPath}`) : targetRuPath;
 
+ const linkClass = 'hover:text-blue transition-colors';
+
  return (
  <>
- {/* Reserves the unshrunk header height so shrinking the fixed header doesn't shift the page */}
- <div aria-hidden="true" className="py-6 md:py-8 border-b border-transparent">
- <div className="h-11 md:h-12"></div>
- </div>
+ {/* Holds the place of the fixed header */}
+ <div aria-hidden="true" className="h-[70px] md:h-[84px]"></div>
  <header
  id="main-header"
- className={`fixed top-0 inset-x-0 z-40 bg-white transition-[padding,transform,background-color] duration-300
- ${isFloating ? 'floating-header py-4' : 'py-6 md:py-8 border-b-grid '} 
+ className={`fixed top-0 inset-x-0 z-40 transition-[transform,background-color,box-shadow] duration-300
+ ${isFloating ? 'bg-white/90 backdrop-blur-md shadow-[0_1px_0_#29353c1f]' : ''}
  ${isHidden ? '-translate-y-full' : 'translate-y-0'}`}
  >
- <div className="flex justify-between items-center gap-6 px-6 md:px-10">
- <Link href={home} className="text-4xl md:text-5xl font-bold tracking-tighter lowercase leading-none">
+ <div className={`wrap flex items-center gap-4 md:gap-[30px] text-[17px] font-medium transition-[height] duration-300 ${isFloating ? 'h-[64px]' : 'h-[70px] md:h-[84px]'}`}>
+ <Link href={home} className="mr-auto text-[20px] md:text-[22px] font-bold">
  abzalt1.dev
  </Link>
- <div className="flex gap-4 md:gap-10 text-sm md:text-lg font-semibold uppercase tracking-widest items-center">
- <nav className="hidden lg:flex gap-8">
+ <nav className="hidden lg:flex gap-[30px]">
  {navLinks.map(link => (
- <a key={link.href} href={link.href} className="hover:opacity-60 transition-opacity">
+ <a key={link.href} href={link.href} className={linkClass}>
  {link.label}
  </a>
  ))}
  </nav>
- <a href={switchHref} hrefLang={otherLocale} aria-label={t.switcher.aria} className="hover:opacity-60 transition-opacity">
+ <a href={switchHref} hrefLang={otherLocale} aria-label={t.switcher.aria} className={`${linkClass} py-2`}>
  {t.switcher.label}
  </a>
  <a
@@ -88,40 +87,35 @@ export default function Header() {
  onClick={() => window.fbq?.('track', 'Contact')}
  target="_blank"
  rel="noopener noreferrer"
- className="hidden sm:inline-flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-full text-sm font-bold uppercase tracking-widest whitespace-nowrap hover:opacity-80 transition-opacity"
+ className="btn btn-sm hidden min-[360px]:inline-flex"
  >
- {t.nav.write} <i className="ri-send-plane-line"></i>
+ {t.nav.write}
  </a>
-
  <button
+ type="button"
  onClick={() => setIsMenuOpen(true)}
- className="lg:hidden hover:opacity-60 transition-opacity p-2"
+ className="lg:hidden -mr-2 grid place-items-center w-11 h-11"
  aria-label={t.nav.openMenu}
  >
- <i className="ri-menu-line text-lg"></i>
+ <svg viewBox="0 0 24 24" aria-hidden="true" className="w-7 stroke-current stroke-2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
  </button>
- </div>
  </div>
  </header>
 
- {/* Mobile Menu Overlay */}
+ {/* Mobile menu; `invisible` keeps its links out of the tab order while closed */}
  <div
- className={`fixed inset-0 bg-white z-[60] flex flex-col justify-center items-center gap-8 text-2xl font-bold uppercase transition-transform duration-300 lg:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+ className={`fixed inset-0 bg-white z-[60] flex flex-col justify-center items-center gap-6 text-[28px] font-bold transition-[transform,visibility] duration-300 lg:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full invisible'}`}
  >
  <button
+ type="button"
  onClick={() => setIsMenuOpen(false)}
- className="absolute top-4 right-4 p-4 hover:opacity-60 transition-opacity"
+ className="absolute top-3 right-3 grid place-items-center w-12 h-12"
  aria-label={t.nav.closeMenu}
  >
- <i className="ri-close-line text-4xl"></i>
+ <svg viewBox="0 0 24 24" aria-hidden="true" className="w-8 stroke-current stroke-2" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
  </button>
  {navLinks.map(link => (
- <a
- key={link.href}
- href={link.href}
- className="mobile-link hover:opacity-60 transition-opacity"
- onClick={() => setIsMenuOpen(false)}
- >
+ <a key={link.href} href={link.href} className="py-2" onClick={() => setIsMenuOpen(false)}>
  {link.label}
  </a>
  ))}

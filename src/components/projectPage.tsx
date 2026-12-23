@@ -15,7 +15,7 @@ export function projectMetadata(slug: string, locale: Locale): Metadata {
     const project = getProject(slug, locale);
     if (!project) return {};
 
-    const name = project.titleLines.join(' ');
+    const name = project.name;
     const title = `${name} — ${dicts[locale].project.titleSuffix} | abzalt1.dev`;
     const path = `${basePath(locale)}/projects/${slug}`;
     const image = { url: `/og/${slug}.jpg`, width: 1200, height: 630, alt: name };
@@ -56,7 +56,7 @@ export function ProjectPageContent({ slug, locale }: { slug: string; locale: Loc
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         '@id': `${url}#work`,
-        name: project.titleLines.join(' '),
+        name: project.name,
         description: project.description,
         genre: project.category,
         url,

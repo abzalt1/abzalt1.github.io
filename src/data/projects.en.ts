@@ -1,15 +1,18 @@
 import type { Project } from './projects';
 
 // English copy for each case. Fields left out fall back to the Russian original;
-// `stackInfo` follows the order of the project's `stack`.
-export type ProjectTranslation = Partial<Pick<Project, 'category' | 'description' | 'result' | 'tasks' | 'challenge' | 'linkLabel' | 'stage'>> & {
+// `stackInfo` and `shotTitles` follow the order of the project's `stack` and `shots`.
+export type ProjectTranslation = Partial<Pick<Project, 'category' | 'description' | 'summary' | 'result' | 'tasks' | 'challenge' | 'linkLabel' | 'stage'>> & {
     stackInfo?: string[];
+    shotTitles?: string[];
 };
 
 export const projectsEn: Record<string, ProjectTranslation> = {
     'fabrika-erp': {
         category: 'ERP system / Food production',
         description: 'Custom ERP for a bakery and ready-meal kitchen: coffee-shop orders, production planning, multi-warehouse inventory, recipe cards, invoices, couriers and real-time margin.',
+        shotTitles: ['Dashboard', 'Orders', 'Recipe write-offs', 'Recipe card', 'Purchases by period', 'Reconciliation', 'Outlets and courier', 'Phone: orders and kitchen'],
+        summary: 'A custom ERP for a bakery and ready-meal kitchen in Astana replaced an off-the-shelf system and order-taking over WhatsApp. Orders turn into a production plan automatically, ingredients are written off by recipe cards, and ==the owner sees revenue, cost and margin in real time==.',
         result: 'A custom ERP for a bakery and ready-meal kitchen in Astana replaced an off-the-shelf system and order-taking over WhatsApp. The whole cycle, from a coffee shop placing an order to flour leaving the warehouse, now runs in one system: orders turn into a production plan automatically, ingredients are written off by recipe cards, and the owner sees revenue, cost and margin in real time.',
         tasks: [
             'Role-based PWA: separate interfaces for coffee-shop managers, the kitchen, couriers, the accountant and admins, with flexible permissions.',
@@ -37,6 +40,8 @@ export const projectsEn: Record<string, ProjectTranslation> = {
         category: 'Order management system / Garment manufacturing',
         stage: 'Phase 1 live · phase 2 in development',
         description: 'Order management system for a garment factory in Almaty: cost calculation, quotes, contracts and closing documents in one click, production stages, print film layout, expenses via Telegram and a link to MoySklad.',
+        shotTitles: ['Deal costing', 'Production', 'Print film layout', 'Deals', 'On a phone'],
+        summary: 'A deal lives in one app from the first estimate to the closing documents. Prices come from reference data, ==the contract, invoice and waybill build themselves==, and the order reaches MoySklad without retyping.',
         result: 'A deal now lives in one app from the first estimate to the closing documents. Prices come from reference data, the contract, invoice and waybill build themselves, and the order reaches MoySklad without retyping. The workshop tracks its stages in the same place, and logos from different deals are laid out on print film automatically.',
         tasks: [
             'Costing from reference data: fabric, sewing shop, printing and trims give the unit cost, markup and price with and without VAT. Anything the app filled in itself is flagged, and prices can’t be approved until a person has checked it.',
@@ -63,6 +68,8 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     'pastry-studio': {
         category: 'B2B portal / Food production',
         description: 'Wholesale B2B ordering portal for 70+ partner outlets: orders from a phone before the cut-off, two-way integration with the accounting system (1C), Telegram notifications and analytics.',
+        shotTitles: ['Order from a message', 'New order', 'Office account', 'Order adjustment', 'Summary and invoices'],
+        summary: 'Outlets place orders from their phones before the evening cut-off, every order goes straight into 1C, the accounting system, and the kitchen’s consolidated sheet builds itself. ==70+ outlets order through the portal every day==, and nobody re-types orders by hand anymore.',
         result: 'Outlets place orders from their phones before the evening cut-off, every order goes straight into 1C, the accounting system, and the kitchen’s consolidated sheet builds itself. 70+ outlets order through the portal every day, and nobody re-types orders by hand anymore.',
         tasks: [
             'Two-way integration with 1C: orders go there automatically and statuses come back to the portal. If 1C doesn’t respond, the portal retries every 15 minutes, up to five times, and reports the error in Telegram.',
@@ -87,6 +94,8 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     'urban-origin': {
         category: 'Landing page / Merch manufacturing',
         description: 'Landing page for a merch and corporate uniform manufacturer in Almaty: an order quiz-calculator, a catalog of 31 models, leads with UTM tags in Bitrix24 and conversions for Meta and Google Ads.',
+        shotTitles: ['First screen', 'Catalog', 'Case studies', 'Comparison', 'Audiences', 'Quality', 'Quiz-calculator'],
+        summary: 'A redesign of the landing page for a garment factory that makes merch and uniforms wholesale from 50 units. Instead of a “name and phone” form, the client answers three questions, and ==the manager gets a ready request in Bitrix24==.',
         result: 'A redesign of the landing page for a garment factory that makes merch and uniforms wholesale from 50 units. Instead of a “name and phone” form, the client answers three questions: what to make, how many and by when. The manager gets a ready request in Bitrix24, and Meta and Google ads learn from real leads, not clicks.',
         tasks: [
             'A two-step quiz-calculator: products, quantity and deadline first, then contacts. Requests under 50 units are flagged as low priority right away.',
