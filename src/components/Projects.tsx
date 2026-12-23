@@ -15,7 +15,7 @@ export default function Projects({ onOpen }: { onOpen: (data: LightboxData) => v
     return (
         <div id="projects">
             {getProjects(locale).map(({ slug, number, name, category, stage, summary, shots, demoData, link, linkLabel = t.projects.siteLabel }, i) => (
-                <section key={slug} data-tint={TINTS[i % TINTS.length]} className="deck-card w-full max-w-[1240px] mx-auto">
+                <section key={slug} data-tint={TINTS[i % TINTS.length]} className="deck-card w-full max-w-[1240px] min-[961px]:max-w-[1512px] mx-auto">
                     <div className="lift">
                         <div className="sheet">
                             <div className="card-head">
@@ -32,7 +32,7 @@ export default function Projects({ onOpen }: { onOpen: (data: LightboxData) => v
                                     </div>
                                 </div>
                             </div>
-                            <ProjectGallery shots={shots} name={name} demoData={demoData} onOpen={(index) => onOpen({ shots, name, index })} />
+                            <ProjectGallery shots={shots} name={name} demoData={demoData} side onOpen={(index) => onOpen({ shots, name, index })} />
                         </div>
                     </div>
                 </section>

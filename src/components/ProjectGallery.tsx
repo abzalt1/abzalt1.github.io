@@ -14,6 +14,8 @@ interface ProjectGalleryProps {
     tabs?: boolean;
     // The gallery visible on load fetches its first screenshot eagerly.
     priority?: boolean;
+    // Text sits to the left of the stack on wide screens (project cards on the home page).
+    side?: boolean;
     onOpen: (index: number) => void;
 }
 
@@ -22,6 +24,7 @@ const POSES = ['none', 'translate(3px,7px) rotate(.9deg)', 'translate(-3px,12px)
 const VISIBLE = POSES.length;
 const pose = (depth: number) => POSES[Math.min(depth, VISIBLE - 1)];
 const OUT = 'translateX(-108%) rotate(-5deg)';
+const OUT_RIGHT = 'translateX(108%) rotate(5deg)';
 const SWIPE = 50;
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -29,7 +32,7 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 const Arrow = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 
 // A stack of screenshots. Forward: the top one slides out and goes to the bottom. Back: the bottom one returns to the top.
-export default function ProjectGallery({ shots, name, demoData = false, tabs = false, priority = false, onOpen }: ProjectGalleryProps) {
+export default function ProjectGallery({ shots, name, demoData = false, tabs = false, priority = false, side = false, onOpen }: ProjectGalleryProps) {
     const { t } = useLocale();
     const n = shots.length;
     const [index, setIndex] = useState(0);
@@ -41,6 +44,9 @@ export default function ProjectGallery({ shots, name, demoData = false, tabs = f
     const top = useRef(0);
     const running = useRef<Animation | null>(null);
     const drag = useRef({ x: 0, y: 0, dx: 0, active: false, moved: false });
+
+    // With text on the left the sheets leave to the right, so they never cover the text or the arrows
+    const beside = useCallback(() => side && window.matchMedia('(width >= 961px)').matches, [side]);
 
     const layers = () => [...pile.current!.children] as HTMLImageElement[];
 
@@ -79,13 +85,14 @@ export default function ProjectGallery({ shots, name, demoData = false, tabs = f
         settle();
         setIndex(target);
         if (!img || isCalm()) return;
+        const out = !from && beside() ? OUT_RIGHT : OUT;
 
         if (forward) {
             const under = pose((previous - target + n) % n);
             animate(img, [
                 { transform: from ?? 'none', zIndex: 40, easing: 'cubic-bezier(.4,0,.7,.6)' },
-                { transform: OUT, zIndex: 40, offset: 0.42, easing: 'step-end' },
-                { transform: OUT, zIndex: 0, offset: 0.43, easing: 'cubic-bezier(.2,.7,.2,1)' },
+                { transform: out, zIndex: 40, offset: 0.42, easing: 'step-end' },
+                { transform: out, zIndex: 0, offset: 0.43, easing: 'cubic-bezier(.2,.7,.2,1)' },
                 { transform: under, zIndex: 0 },
             ], { duration: 760 });
         } else if (from) {
@@ -93,8 +100,8 @@ export default function ProjectGallery({ shots, name, demoData = false, tabs = f
         } else {
             animate(img, [
                 { transform: pose(oldDepth), zIndex: 0, easing: 'cubic-bezier(.4,0,.7,.6)' },
-                { transform: OUT, zIndex: 0, offset: 0.42, easing: 'step-end' },
-                { transform: OUT, zIndex: 40, offset: 0.43, easing: 'cubic-bezier(.2,.8,.2,1)' },
+                { transform: out, zIndex: 0, offset: 0.42, easing: 'step-end' },
+                { transform: out, zIndex: 40, offset: 0.43, easing: 'cubic-bezier(.2,.8,.2,1)' },
                 { transform: 'none', zIndex: 40 },
             ], { duration: 760 });
         }
@@ -103,7 +110,7 @@ export default function ProjectGallery({ shots, name, demoData = false, tabs = f
     useIsoLayoutEffect(settle, [near, settle]);
 
     useEffect(() => {
-        const stopNear = onceVisible([root.current!], { rootMargin: '150% 0px' }, () => setNear(true));
+        const stopNear = onceVisible([pile.current!], { rootMargin: '150% 0px' }, () => setNear(true));
         let timer = 0;
         // On first sight the stack fans out and the top sheet nudges aside: there is more underneath
         const stopHint = onceVisible([pile.current!], { threshold: 0.5 }, () => {
@@ -111,10 +118,11 @@ export default function ProjectGallery({ shots, name, demoData = false, tabs = f
             if (n < 2 || isCalm()) return;
             timer = window.setTimeout(() => {
                 if (top.current !== 0 || running.current || drag.current.active) return;
+                const nudge = beside() ? 'translateX(7%) rotate(1.5deg)' : 'translateX(-13%) rotate(-3deg)';
                 animate(layers()[0], [
                     { transform: 'none' },
-                    { transform: 'translateX(-13%) rotate(-3deg)', offset: 0.4 },
-                    { transform: 'translateX(-13%) rotate(-3deg)', offset: 0.55 },
+                    { transform: nudge, offset: 0.4 },
+                    { transform: nudge, offset: 0.55 },
                     { transform: 'none' },
                 ], { duration: 1300, easing: 'ease-in-out' });
             }, 1000);
@@ -124,7 +132,7 @@ export default function ProjectGallery({ shots, name, demoData = false, tabs = f
             stopHint();
             clearTimeout(timer);
         };
-    }, [n, animate]);
+    }, [n, animate, beside]);
 
     // Decode in advance, otherwise the first showing of each screenshot stutters
     useEffect(() => {
