@@ -7,30 +7,36 @@ export interface StackItem {
     info: string;
 }
 
+export interface Shot {
+    // Full-size file in /public; a 1900px copy with the same name must sit in /public/shots (used by the galleries).
+    src: string;
+    // Screen name shown next to the counter and on the case-page tabs.
+    title: string;
+    // Horizontal focus (%) of the square crop on phones.
+    focus: number;
+}
+
 export interface Project {
     slug: string;
     number: string;
-    // Rendered one per line in the big uppercase heading.
-    titleLines: string[];
+    name: string;
     category: string;
     // Short summary for <meta description> and link previews in messengers.
     description: string;
-    images: string[];
-    // Screenshots show made-up data; the gallery says so under the dots.
+    shots: Shot[];
+    // Screenshots show made-up data; the gallery says so under the caption.
     demoData?: boolean;
+    // Homepage card text; ==phrase== gets the yellow marker.
+    summary: string;
     result: string;
     tasks: string[];
-    // Indexes into `tasks` shown on the homepage card; defaults to the first three.
-    cardTasks?: number[];
     // Case-study blocks rendered only on the project page, each only when filled in.
     challenge?: string;
     testimonial?: { quote: string; author: string };
     // External site or demo; omit when there is nothing public to link to.
     link?: string;
     linkLabel?: string;
-    demoCredentials?: { login: string; pass: string };
     stack: StackItem[];
-    status?: string;
     // Live project still in development: a label under the category, the card stays fully visible.
     stage?: string;
     // Locales where the case is not listed at all.
@@ -40,12 +46,22 @@ export interface Project {
 export const projects: Project[] = [
     {
         slug: "fabrika-erp",
-        number: "01.",
-        titleLines: ["FABRIKA", "ERP"],
+        number: "01",
+        name: "Fabrika ERP",
         category: "ERP-система / Пищевое производство",
         description: "ERP-система для производства выпечки и готовой еды в Астане: заказы кофеен, производственный план, склад, техкарты, накладные, курьеры и маржа в реальном времени.",
-        images: ["/fabrika-demo1.webp", "/fabrika-demo2.webp", "/fabrika-demo3.webp", "/fabrika-demo4.webp", "/fabrika-demo5.webp", "/fabrika-demo6.webp", "/fabrika-demo7.webp", "/fabrika-demo8.webp"],
+        shots: [
+            { src: "/fabrika-demo2.webp", title: "Дашборд", focus: 30 },
+            { src: "/fabrika-demo1.webp", title: "Заказы", focus: 100 },
+            { src: "/fabrika-demo3.webp", title: "Списания по калькуляциям", focus: 45 },
+            { src: "/fabrika-demo4.webp", title: "Техкарта", focus: 45 },
+            { src: "/fabrika-demo5.webp", title: "Закупки за период", focus: 45 },
+            { src: "/fabrika-demo6.webp", title: "Акты сверок", focus: 45 },
+            { src: "/fabrika-demo7.webp", title: "Точки и курьер", focus: 50 },
+            { src: "/fabrika-demo8.webp", title: "Телефон: заказы и цех", focus: 50 },
+        ],
         demoData: true,
+        summary: "Собственная ERP для цеха выпечки и готовой еды в Астане заменила Paloma и приём заказов в WhatsApp. Заказы сами превращаются в план производства, ингредиенты списываются по техкартам, а ==владелец видит выручку, себестоимость и маржу в реальном времени==.",
         result: "Собственная ERP для цеха выпечки и готовой еды в Астане заменила Paloma и приём заказов в WhatsApp. Весь цикл — от заявки кофейни до списания муки со склада — теперь идёт в одной системе: заказы сами превращаются в план производства, ингредиенты списываются по техкартам, а владелец видит выручку, себестоимость и маржу в реальном времени.",
         tasks: [
             "Ролевая PWA-платформа: отдельные интерфейсы для управляющих кофейнями, цеха, курьеров, бухгалтера и администратора с гибкой настройкой прав доступа.",
@@ -58,7 +74,6 @@ export const projects: Project[] = [
             "Курьерский модуль: маршрут доставок на день и фотоотчёт при передаче заказа с автоматическим сжатием снимков.",
             "Продакшн-инфраструктура: собственный VPS в Казахстане, blue/green деплой без простоя, watchdog, автобэкапы и внешний мониторинг аптайма."
         ],
-        cardTasks: [1, 3, 5],
         challenge: "Цех снабжает выпечкой и готовой едой 50+ точек. Учёт вели в Paloma, заказы от них принимали в WhatsApp, а по доставке не было никакой отчётности. Paloma — коробочная система, сделанная сразу для всех, и подстраивать под неё работу цеха было неудобно. Владельцу нужен был инструмент, который точно подходит под процессы именно его бизнеса.",
         stack: [
             { icon: "ri-nextjs-fill", name: "Next.js", info: "App Router, Server Actions и standalone-сборка для собственного сервера." },
@@ -72,13 +87,20 @@ export const projects: Project[] = [
     },
     {
         slug: "urban-origin-erp",
-        number: "02.",
-        titleLines: ["URBAN ORIGIN", "ERP"],
+        number: "02",
+        name: "Urban Origin ERP",
         category: "Система заказов / Швейное производство",
         stage: "Этап 1 работает · этап 2 в разработке",
         description: "Система заказов для швейного производства в Алматы: просчёт себестоимости, КП, договоры и закрывающие документы одной кнопкой, этапы производства, раскладка логотипов на плёнку, расходы через Telegram и связь с МойСкладом.",
-        images: ["/uo-erp-demo1.webp", "/uo-erp-demo2.webp", "/uo-erp-demo3.webp", "/uo-erp-demo4.webp", "/uo-erp-demo5.webp"],
+        shots: [
+            { src: "/uo-erp-demo3.webp", title: "Просчёт сделки", focus: 35 },
+            { src: "/uo-erp-demo1.webp", title: "Производство", focus: 30 },
+            { src: "/uo-erp-demo2.webp", title: "Раскладка ДТФ", focus: 30 },
+            { src: "/uo-erp-demo4.webp", title: "Сделки", focus: 45 },
+            { src: "/uo-erp-demo5.webp", title: "На телефоне", focus: 50 },
+        ],
         demoData: true,
+        summary: "Сделка ведётся в одной программе от просчёта до закрывающих документов. Цена считается по справочникам, ==договор, счёт и накладная собираются сами==, заказ попадает в МойСклад без повторного ввода.",
         result: "Сделка ведётся в одной программе от просчёта до закрывающих документов. Цена считается по справочникам, договор, счёт и накладная собираются сами, заказ попадает в МойСклад без повторного ввода. Цех отмечает этапы здесь же, а логотипы из разных сделок программа сама раскладывает на плёнку для печати.",
         tasks: [
             "Просчёт по справочникам: ткань, цех, нанесение и фурнитура дают себестоимость, наценку и цену с НДС и без. Всё, что программа подставила сама, помечено: пока человек это не проверит, цены не утвердить.",
@@ -91,7 +113,6 @@ export const projects: Project[] = [
             "Телефон: программа ставится на главный экран как приложение, таблицы превращаются в карточки.",
             "Надёжность: роли с разным доступом, журнал действий, сервер в Казахстане, ночные копии с проверкой восстановления и около тысячи автотестов."
         ],
-        cardTasks: [0, 1, 2],
         challenge: "Одна сделка жила в нескольких местах: цену считали в копии Google-листа, договор и спецификацию набирали в Word руками (номера и сумму прописью тоже, и с ошибками), заказ заново заводили в МойСклад, а производство вели в Asana. Логотипы для печати раскладывали на плёнку вручную в Corel. Чтобы повторить старый заказ, искали лист среди 300+ спецификаций. Нужна была одна программа под процессы цеха.",
         stack: [
             { icon: "ri-nextjs-fill", name: "Next.js", info: "App Router и Server Actions: интерфейс и серверная логика в одном приложении." },
@@ -105,12 +126,19 @@ export const projects: Project[] = [
     },
     {
         slug: "pastry-studio",
-        number: "03.",
-        titleLines: ["PASTRY", "STUDIO"],
+        number: "03",
+        name: "Pastry Studio",
         category: "B2B-портал / Пищевое производство",
         description: "B2B-портал оптовых заказов для 70+ партнёрских точек: приём заявок до дедлайна со смартфона, двусторонняя интеграция с 1С, уведомления в Telegram и аналитика.",
-        images: ["/pastry-live1.webp", "/pastry-live2.webp", "/pastry-live3.webp", "/pastry-live4.webp", "/pastry-live5.webp"],
+        shots: [
+            { src: "/pastry-live2.webp", title: "Заказ из сообщения", focus: 50 },
+            { src: "/pastry-live1.webp", title: "Новый заказ", focus: 50 },
+            { src: "/pastry-live3.webp", title: "Кабинет офиса", focus: 50 },
+            { src: "/pastry-live4.webp", title: "Корректировка заказа", focus: 50 },
+            { src: "/pastry-live5.webp", title: "Сводка и накладные", focus: 12 },
+        ],
         demoData: true,
+        summary: "Точки сами оформляют заказ со смартфона до вечернего дедлайна, заявка сразу уходит в 1С, а сводная накладная для цеха собирается автоматически. Через портал ==каждый день заказывают 70+ точек==, и вручную заказы больше никто не переносит.",
         result: "Точки сами оформляют заказ со смартфона до вечернего дедлайна, заявка сразу уходит в 1С, а сводная накладная для цеха собирается автоматически. Через портал каждый день заказывают 70+ точек, и вручную заказы больше никто не переносит.",
         tasks: [
             "Двусторонняя интеграция с 1С: заказ уходит туда сам, статус возвращается на портал. Если 1С не ответила, портал повторяет отправку каждые 15 минут, до пяти раз, и пишет об ошибке в Telegram.",
@@ -134,11 +162,20 @@ export const projects: Project[] = [
     },
     {
         slug: "urban-origin",
-        number: "04.",
-        titleLines: ["URBAN", "ORIGIN"],
+        number: "04",
+        name: "Urban Origin",
         category: "Лендинг / Пошив мерча",
         description: "Лендинг для производства мерча и корпоративной формы в Алматы: квиз-калькулятор заказа, каталог из 31 модели, заявки с UTM-метками в Битрикс24 и конверсии для Meta и Google Ads.",
-        images: ["/urban1.webp", "/urban2.webp", "/urban3.webp", "/urban4.webp", "/urban5.webp", "/urban6.webp", "/urban7.webp"],
+        shots: [
+            { src: "/urban1.webp", title: "Первый экран", focus: 25 },
+            { src: "/urban2.webp", title: "Каталог", focus: 50 },
+            { src: "/urban3.webp", title: "Кейсы", focus: 50 },
+            { src: "/urban4.webp", title: "Сравнение", focus: 50 },
+            { src: "/urban5.webp", title: "Для кого", focus: 50 },
+            { src: "/urban6.webp", title: "Качество", focus: 50 },
+            { src: "/urban7.webp", title: "Квиз-калькулятор", focus: 75 },
+        ],
+        summary: "Редизайн лендинга для швейного цеха, который шьёт мерч и форму оптом от 50 штук. Вместо формы «имя и телефон» клиент отвечает на три вопроса, а ==менеджер получает в Битрикс24 готовую заявку==.",
         result: "Редизайн лендинга для швейного цеха, который шьёт мерч и форму оптом от 50 штук. Вместо формы «имя и телефон» клиент отвечает на три вопроса: что шить, какой тираж и к какому сроку. Менеджер получает в Битрикс24 готовую заявку, а реклама в Meta и Google обучается на настоящих заявках, а не на кликах.",
         tasks: [
             "Квиз-калькулятор в два шага: сначала изделия, тираж и сроки, потом контакты. Заявку на тираж меньше 50 штук система сразу помечает как низкий приоритет.",
@@ -149,7 +186,6 @@ export const projects: Project[] = [
             "Видео с производства грузятся, только когда до них доскроллили, поэтому первый экран открывается быстро.",
             "SEO: заголовки под запросы о пошиве мерча и корпоративной одежды, разметка LocalBusiness для поисковиков."
         ],
-        cardTasks: [0, 1, 2],
         link: "https://urbanoriginb2b.kz/",
         stack: [
             { icon: "ri-rocket-line", name: "Astro", info: "Статическая сборка: страница приходит готовым HTML и быстро открывается даже с мобильного интернета." },
@@ -164,11 +200,16 @@ export const projects: Project[] = [
         slug: "model-portfolio",
         // A personal site for a model doesn't fit the B2B pitch for European clients.
         hiddenIn: ["en"],
-        number: "05.",
-        titleLines: ["MODEL", "PORTFOLIO"],
+        number: "05",
+        name: "Model Portfolio",
         category: "Сайт-портфолио / Реклама",
         description: "Сайт-портфолио для рекламной модели на Next.js с собственной CMS, плавными анимациями и быстрой загрузкой фото и видео через Cloudflare R2.",
-        images: ["/dilya1.webp", "/dilya2.webp", "/dilya3.webp"],
+        shots: [
+            { src: "/dilya1.webp", title: "Первый экран", focus: 50 },
+            { src: "/dilya2.webp", title: "О модели", focus: 10 },
+            { src: "/dilya3.webp", title: "Съёмки и видео", focus: 20 },
+        ],
+        summary: "Сайт-портфолио со своей админкой: ==модель сама загружает новые съёмки с телефона== и не платит каждый месяц за конструктор сайтов.",
         result: "Сайт-портфолио со своей админкой: модель сама загружает новые съёмки с телефона и не платит каждый месяц за конструктор сайтов. Тяжёлые фото и видео отдаются из Cloudflare R2 без платы за трафик.",
         tasks: [
             "Минималистичный интерфейс: на первом плане фото и видео, текста и кнопок минимум.",
@@ -178,7 +219,6 @@ export const projects: Project[] = [
             "Адаптация под телефоны и картинки под Retina-экраны."
         ],
         challenge: "Модели нужен был сайт, который выглядит как её съёмки: минимум интерфейса, крупные фото и видео, быстрая загрузка. Обновлять портфолио она хотела сама, прямо со смартфона, и без ежемесячной подписки на конструктор сайтов.",
-        cardTasks: [0, 2, 3],
         link: "https://dilyara-portfoliov2.vercel.app/",
         stack: [
             { icon: "ri-reactjs-fill", name: "React", info: "Компонентный подход и быстрый рендеринг." },
@@ -193,10 +233,11 @@ export const projects: Project[] = [
 function translate(project: Project, locale: Locale): Project {
     const tr = locale === 'en' ? projectsEn[project.slug] : undefined;
     if (!tr) return project;
-    const { stackInfo, ...fields } = tr;
+    const { stackInfo, shotTitles, ...fields } = tr;
     return {
         ...project,
         ...fields,
+        shots: project.shots.map((shot, i) => ({ ...shot, title: shotTitles?.[i] ?? shot.title })),
         stack: project.stack.map((item, i) => ({ ...item, info: stackInfo?.[i] ?? item.info })),
     };
 }

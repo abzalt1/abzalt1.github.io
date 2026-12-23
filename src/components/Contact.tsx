@@ -1,82 +1,39 @@
 'use client';
 
+import { useState } from 'react';
 import useContactLinks from './useContactLinks';
 import { useLocale } from '@/i18n/LocaleProvider';
 
 export default function Contact() {
- const contactLinks = useContactLinks();
- const { t } = useLocale();
+    const contactLinks = useContactLinks();
+    const { t } = useLocale();
+    const [copied, setCopied] = useState(false);
 
- const handleTelegramClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
- // We don't use e.preventDefault() here anymore to ensure the browser 
- // handles the link click immediately and natively, which is essential
- // for opening deep links (like Telegram) in Instagram and Safari.
- 
- // Track Meta Pixel event
- window.fbq?.('track', 'Contact');
+    // No preventDefault: Instagram's browser and Safari open the Telegram deep link only from a native click.
+    const handleTelegramClick = () => {
+        window.fbq?.('track', 'Contact');
+        navigator.clipboard?.writeText('@abzalt1').then(() => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        }).catch(() => {});
+    };
 
- const btn = e.currentTarget;
- const originalContent = btn.innerHTML;
-
- // Optional: Try to copy the nickname to clipboard without blocking navigation
- try {
- navigator.clipboard.writeText('@abzalt1').then(() => {
- // If the page doesn't navigate away immediately (e.g. target="_blank" opens new tab),
- // we show the feedback.
- btn.innerHTML = `${t.contact.nickCopied} <i class="ri-check-line"></i>`;
- btn.classList.add('bg-green-600', 'scale-105');
-
- setTimeout(() => {
- btn.innerHTML = originalContent;
- btn.classList.remove('bg-green-600', 'scale-105');
- }, 2000);
- });
- } catch (err) {
- // If clipboard fails, we do nothing and let the link handle the rest
- }
- };
-
- const handleWhatsAppClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
- window.fbq?.('track', 'Contact');
- };
-
- return (
- <section
- id="contact"
- className="grid grid-cols-1 md:grid-cols-12 gap-0 grid-border mb-8 fade-in-section overflow-hidden"
- >
- <div className="col-span-1 md:col-span-12 p-8 md:p-16 bg-white text-center flex flex-col items-center justify-center">
- <h2 className="text-3xl md:text-5xl font-bold uppercase mb-6 tracking-tighter text-black">
- {t.contact.title}
- </h2>
- <p className="text-lg md:text-xl mb-8 max-w-2xl opacity-70 font-medium">
- {t.contact.text}
- </p>
- <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
- <a
- href={contactLinks.telegram}
- onClick={handleTelegramClick}
- target="_blank"
- className="inline-flex items-center justify-center w-full sm:w-auto gap-3 md:gap-3 bg-black text-white px-8 py-4 md:px-10 md:py-5 text-base md:text-xl font-bold uppercase hover:opacity-80 transition-all duration-300 tracking-widest rounded-full"
- rel="noopener noreferrer"
- >
- Telegram
- <svg className="w-5 h-5 md:w-7 md:h-7 fill-current shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
- <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42l10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001l-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15l4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" />
- </svg>
- </a>
- <a
- href={contactLinks.whatsapp}
- onClick={handleWhatsAppClick}
- target="_blank"
- className="inline-flex items-center justify-center w-full sm:w-auto gap-3 md:gap-3 bg-[#25D366] text-black px-8 py-4 md:px-10 md:py-5 text-base md:text-xl font-bold uppercase hover:opacity-80 transition-all duration-300 tracking-widest rounded-full"
- rel="noopener noreferrer"
- >
- WhatsApp
- <i className="ri-whatsapp-line text-2xl md:text-3xl shrink-0"></i>
- </a>
- </div>
- </div>
- </section>
- );
+    return (
+        <section id="contact" className="wrap pb-9 md:pb-[70px]">
+            <div className="closing reveal">
+                <div>
+                    <h2>{t.contact.title}</h2>
+                    <p className="lead mt-3.5 max-w-[600px]">{t.contact.text}</p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                    <a href={contactLinks.telegram} onClick={handleTelegramClick} target="_blank" rel="noopener noreferrer" className="btn btn-white">
+                        {copied ? t.contact.nickCopied : 'Telegram'}
+                    </a>
+                    <a href={contactLinks.whatsapp} onClick={() => window.fbq?.('track', 'Contact')} target="_blank" rel="noopener noreferrer" className="btn btn-white">
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    );
 }

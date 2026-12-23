@@ -5,17 +5,28 @@ const ru = {
   switcher: { label: 'EN', aria: 'English version' },
   hero: {
     titleLine1: 'Автоматизирую бизнес:',
-    titleLine2: 'от сайта до ERP',
-    phrases: ['для опта', 'для производства', 'для ритейла', 'для сферы услуг'],
-    text: 'Через мой портал каждый день заказывают больше 70 точек, а производство выпечки в Астане ведёт в моей системе всё, от заявок кофеен до склада. Я сам развивал свои бренды в ритейле, поэтому сначала разбираюсь, как устроена ваша работа и где теряются деньги и время. Если хватит простого сайта или бота, не стану продавать сложную систему.',
+    titleLine2: 'от сайта до ERP',
+    paragraphs: [
+      'Через мой портал каждый день заказывают ==больше 70 точек==, а производство выпечки в Астане ведёт в моей системе ==всё, от заявок кофеен до склада==.',
+      'Я сам развивал свои бренды в ритейле, поэтому сначала разбираюсь, как устроена ваша работа и где теряются деньги и время.',
+      'Если хватит простого сайта или бота, ==не стану продавать сложную систему==.',
+    ],
     cta: 'Обсудить проект',
-    discussLine1: 'Обсудить',
-    discussLine2: 'Проект',
+    seeProjects: 'Смотреть проекты',
+    live: {
+      title: 'Сводка на производство',
+      unit: 'шт',
+      items: [['Брауни', 104], ['Круассан классический', 99], ['Круассан шоколадный', 93], ['Сэндвич на круассане с курицей', 81], ['Чизкейк Нью-Йорк', 78], ['Синнабон', 50], ['Тарт ягодный', 50]] as [string, number][],
+      slipTitle: 'Новая заявка',
+      slips: [['Север Кофе · Абая', '6 позиций · 212 800 тг'], ['Север Кофе · Богенбай батыра', '6 позиций · 87 400 тг'], ['Шанырак · Тауелсиздик', '6 позиций · 120 940 тг']] as [string, string][],
+      caption: 'Заявки кофеен собираются в план цеха. Fabrika ERP, демоданные',
+    },
   },
+  servicesTitle: 'Услуги',
   services: [
-    { icon: 'ri-dashboard-line', title: 'CRM и ERP под ваш процесс', description: 'Заказы, склад, производство и деньги в одной системе. Владелец видит выручку, себестоимость и маржу в реальном времени.' },
-    { icon: 'ri-shopping-cart-2-line', title: 'Приём оптовых заказов', description: 'Клиенты заказывают через личный кабинет, а не в WhatsApp. Дедлайны, история заказов и накладные — автоматически.' },
-    { icon: 'ri-exchange-line', title: 'Интеграции с 1С и мессенджерами', description: 'Связываю систему с 1С, WhatsApp и Telegram, чтобы данные не вводили дважды.' },
+    { title: 'CRM и ERP под ваш процесс', description: 'Заказы, склад, производство и деньги в одной системе. Владелец видит выручку, себестоимость и маржу в реальном времени.' },
+    { title: 'Приём оптовых заказов', description: 'Клиенты заказывают через личный кабинет, а не в WhatsApp. Дедлайны, история заказов и накладные — автоматически.' },
+    { title: 'Интеграции с 1С и мессенджерами', description: 'Связываю систему с 1С, WhatsApp и Telegram, чтобы данные не вводили дважды.' },
   ],
   process: {
     title: 'Как я работаю',
@@ -27,22 +38,14 @@ const ru = {
     ],
   },
   projects: {
-    featured: 'Избранный проект',
     result: 'Результат',
     tasks: 'Задачи',
     details: 'Подробнее',
     siteLabel: 'Сайт',
-    login: 'Логин:',
-    pass: 'Пароль:',
-    moreTasks: (n: number) => {
-      const mod10 = n % 10, mod100 = n % 100;
-      const word = mod10 === 1 && mod100 !== 11 ? 'задача' : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? 'задачи' : 'задач';
-      return `Ещё ${n} ${word} и стек проекта`;
-    },
   },
-  project: { allProjects: 'Все проекты', caseLabel: 'Кейс', challenge: 'Задача клиента', otherProjects: 'Другие проекты', titleSuffix: 'кейс' },
+  project: { allProjects: 'Все проекты', challenge: 'Задача клиента', otherProjects: 'Другие проекты', titleSuffix: 'кейс' },
   stack: 'Стек проекта',
-  gallery: { hint: 'Листайте или нажимайте на края', screenshot: 'скриншот', demoData: 'На снимках демоданные: настоящие клиенты и суммы конфиденциальны.' },
+  gallery: { prev: 'Предыдущий снимок', next: 'Следующий снимок', open: 'Открыть снимок целиком', close: 'Закрыть', tabs: 'Экраны проекта', counter: (n: number, total: number) => `${n} из ${total}`, demoData: 'На снимках демоданные: настоящие клиенты и суммы конфиденциальны.' },
   contact: {
     title: 'Есть проект?',
     text: 'Напишите мне в Telegram или WhatsApp, и я бесплатно оценю сроки и стоимость разработки вашего проекта (MVP).',
@@ -55,7 +58,6 @@ const ru = {
     decline: 'Отклонить',
     accept: 'Понятно',
   },
-  scrollTop: 'Наверх',
 };
 
 export type Dict = typeof ru;
@@ -66,16 +68,27 @@ const en: Dict = {
   hero: {
     titleLine1: 'I automate businesses:',
     titleLine2: 'from website to ERP',
-    phrases: ['for wholesale', 'for manufacturing', 'for retail', 'for service businesses'],
-    text: '70+ outlets order through my B2B portal every day, and a bakery production business runs everything in my ERP, from coffee-shop orders to the warehouse. I have built retail brands of my own, so I start by understanding how your business works and where it loses money and time. If a simple website or bot is enough, I won’t sell you a complex system.',
+    paragraphs: [
+      '==70+ outlets== order through my B2B portal every day, and a bakery production business runs ==everything in my ERP, from coffee-shop orders to the warehouse==.',
+      'I have built retail brands of my own, so I start by understanding how your business works and where it loses money and time.',
+      'If a simple website or bot is enough, ==I won’t sell you a complex system==.',
+    ],
     cta: 'Discuss a project',
-    discussLine1: 'Discuss',
-    discussLine2: 'a project',
+    seeProjects: 'See projects',
+    live: {
+      title: 'Production summary',
+      unit: 'pcs',
+      items: [['Brownie', 104], ['Classic croissant', 99], ['Chocolate croissant', 93], ['Chicken croissant sandwich', 81], ['New York cheesecake', 78], ['Cinnamon roll', 50], ['Berry tart', 50]],
+      slipTitle: 'New order',
+      slips: [['Sever Coffee · Abay St', '6 items · 212,800 ₸'], ['Sever Coffee · Bogenbay St', '6 items · 87,400 ₸'], ['Shanyrak · Tauelsizdik Ave', '6 items · 120,940 ₸']],
+      caption: 'Coffee-shop orders add up to the production plan. Fabrika ERP, demo data',
+    },
   },
+  servicesTitle: 'Services',
   services: [
-    { icon: 'ri-dashboard-line', title: 'CRM & ERP built around your process', description: 'Orders, inventory, production and finances in one system. The owner sees revenue, cost and margin in real time.' },
-    { icon: 'ri-shopping-cart-2-line', title: 'B2B ordering portals', description: 'Wholesale clients order through their own account instead of WhatsApp or email. Cut-off times, order history and invoices are handled automatically.' },
-    { icon: 'ri-exchange-line', title: 'Integrations', description: 'I connect the system to your accounting software, WhatsApp and Telegram, so nobody types the same data twice.' },
+    { title: 'CRM & ERP built around your process', description: 'Orders, inventory, production and finances in one system. The owner sees revenue, cost and margin in real time.' },
+    { title: 'B2B ordering portals', description: 'Wholesale clients order through their own account instead of WhatsApp or email. Cut-off times, order history and invoices are handled automatically.' },
+    { title: 'Integrations', description: 'I connect the system to your accounting software, WhatsApp and Telegram, so nobody types the same data twice.' },
   ],
   process: {
     title: 'How I work',
@@ -87,18 +100,14 @@ const en: Dict = {
     ],
   },
   projects: {
-    featured: 'Featured project',
     result: 'Result',
     tasks: 'What I built',
     details: 'Read the case',
     siteLabel: 'Website',
-    login: 'Login:',
-    pass: 'Password:',
-    moreTasks: (n: number) => `${n} more ${n === 1 ? 'feature' : 'features'} and the tech stack`,
   },
-  project: { allProjects: 'All projects', caseLabel: 'Case study', challenge: 'The challenge', otherProjects: 'Other projects', titleSuffix: 'case study' },
+  project: { allProjects: 'All projects', challenge: 'The challenge', otherProjects: 'Other projects', titleSuffix: 'case study' },
   stack: 'Tech stack',
-  gallery: { hint: 'Swipe or tap the edges', screenshot: 'screenshot', demoData: 'Screenshots show demo data: real clients and amounts are confidential.' },
+  gallery: { prev: 'Previous screenshot', next: 'Next screenshot', open: 'Open full screenshot', close: 'Close', tabs: 'Project screens', counter: (n: number, total: number) => `${n} of ${total}`, demoData: 'Screenshots show demo data: real clients and amounts are confidential.' },
   contact: {
     title: 'Have a project?',
     text: 'Message me on Telegram or WhatsApp and I’ll estimate the timeline and cost of your MVP for free. I’m based in Kazakhstan (UTC+5), so my working day overlaps with European business hours.',
@@ -111,7 +120,6 @@ const en: Dict = {
     decline: 'Decline',
     accept: 'Accept',
   },
-  scrollTop: 'Back to top',
 };
 
 export const dicts: Record<Locale, Dict> = { ru, en };

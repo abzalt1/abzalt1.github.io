@@ -79,24 +79,14 @@ export default function CookieConsent() {
       )}
 
       {showBanner && (
-        <div className="fixed bottom-0 left-0 right-0 z-[100] bg-black text-white p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm md:text-base">
-          <p className="opacity-90 leading-relaxed max-w-3xl">
+        <div className="fixed z-50 bottom-3 inset-x-3 md:left-6 md:right-auto md:bottom-6 md:max-w-[460px] sheet p-4 md:p-5 text-[15px] leading-normal">
+          <p>
             {t.cookie.text}{' '}
-            <Link href={`${base}/privacy`} className="underline hover:opacity-70">{t.cookie.privacyLink}</Link>.
+            <Link href={`${base}/privacy`} className="font-semibold text-blue underline underline-offset-4">{t.cookie.privacyLink}</Link>.
           </p>
-          <div className="flex gap-3 shrink-0">
-            <button
-              onClick={() => choose('denied')}
-              className="px-5 py-2.5 border border-white/40 uppercase font-bold text-xs tracking-widest hover:bg-white/10 transition-colors rounded-full"
-            >
-              {t.cookie.decline}
-            </button>
-            <button
-              onClick={() => choose('granted')}
-              className="px-5 py-2.5 bg-white text-black uppercase font-bold text-xs tracking-widest hover:opacity-80 transition-opacity rounded-full"
-            >
-              {t.cookie.accept}
-            </button>
+          <div className="flex gap-3 mt-3">
+            <button type="button" onClick={() => choose('granted')} className="btn btn-sm">{t.cookie.accept}</button>
+            <button type="button" onClick={() => choose('denied')} className="btn btn-sm bg-ink/5 text-ink">{t.cookie.decline}</button>
           </div>
         </div>
       )}

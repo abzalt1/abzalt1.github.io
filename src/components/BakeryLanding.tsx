@@ -1,10 +1,10 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import { getProject } from '@/data/projects';
 import Header from './Header';
 import Footer from './Footer';
 import Contact from './Contact';
-import ScrollEffects from './ScrollEffects';
+import LiveSummary from './LiveSummary';
+import PageMotion from './PageMotion';
+import ProjectTile from './ProjectTile';
 
 export const BAKERY_PATH = '/erp-dlya-pekarni';
 
@@ -37,12 +37,12 @@ export const BAKERY_FAQ = [
 ];
 
 const MODULES = [
-    { icon: 'ri-shopping-basket-2-line', title: 'Заказы от кофеен', text: 'Точки заказывают со смартфона до дедлайна. После него система заказ не примет, а срочный дозаказ идёт отдельно.' },
-    { icon: 'ri-calendar-check-line', title: 'План производства', text: 'Заказы сами превращаются в сводку для цеха на день. Статусы ведёте от «Готовится» до «Доставлен».' },
-    { icon: 'ri-store-3-line', title: 'Склад и техкарты', text: 'Остатки по складам, приход, перемещения, инвентаризации. Сырьё списывается по техкартам из фактических заказов.' },
-    { icon: 'ri-line-chart-line', title: 'Себестоимость и маржа', text: 'Видите выручку, себестоимость и маржу, а не только оборот. Акты сверок с покупателями и поставщиками.' },
-    { icon: 'ri-truck-line', title: 'Накладные и доставка', text: 'Печать накладных на чековой ленте и сводок на A4. Курьер видит маршрут и делает фотоотчёт о доставке.' },
-    { icon: 'ri-exchange-line', title: 'Связь с 1С и Telegram', text: 'Заказы уходят в 1С, менеджеры получают уведомления в Telegram, данные не вводят дважды.' },
+    { title: 'Заказы от кофеен', text: 'Точки заказывают со смартфона до дедлайна. После него система заказ не примет, а срочный дозаказ идёт отдельно.' },
+    { title: 'План производства', text: 'Заказы сами превращаются в сводку для цеха на день. Статусы ведёте от «Готовится» до «Доставлен».' },
+    { title: 'Склад и техкарты', text: 'Остатки по складам, приход, перемещения, инвентаризации. Сырьё списывается по техкартам из фактических заказов.' },
+    { title: 'Себестоимость и маржа', text: 'Видите выручку, себестоимость и маржу, а не только оборот. Акты сверок с покупателями и поставщиками.' },
+    { title: 'Накладные и доставка', text: 'Печать накладных на чековой ленте и сводок на A4. Курьер видит маршрут и делает фотоотчёт о доставке.' },
+    { title: 'Связь с 1С и Telegram', text: 'Заказы уходят в 1С, менеджеры получают уведомления в Telegram, данные не вводят дважды.' },
 ];
 
 const PRICES = [
@@ -55,105 +55,88 @@ const CASES = ['fabrika-erp', 'pastry-studio'] as const;
 
 export default function BakeryLanding() {
     return (
-        <div className="bg-transparent text-black font-sans min-h-screen transition-colors duration-300 relative">
-            <ScrollEffects />
+        <>
+            <PageMotion />
             <Header />
 
-            <main className="relative z-10 px-4 md:px-6 pt-4 md:pt-6">
-                <section className="grid-border bg-white p-6 min-[400px]:p-8 md:p-12 xl:p-20 mb-8 fade-in-section">
-                    <p className="text-sm font-bold uppercase tracking-widest opacity-50 mb-4">Разработка для производства</p>
-                    <h1 className="text-3xl md:text-5xl xl:text-6xl font-bold uppercase leading-none tracking-tighter max-w-4xl">
-                        ERP для пекарни и цеха выпечки
-                    </h1>
-                    <p className="mt-6 md:mt-8 text-lg md:text-2xl leading-relaxed font-medium max-w-3xl">
-                        Заказы от кофеен, план производства, склад и маржа в одной системе. Делаю под ваш процесс, а не подгоняю вас под коробочную программу.
-                    </p>
-                    <p className="mt-4 text-base md:text-lg leading-relaxed font-medium opacity-70 max-w-3xl">
-                        Я Абзал Толемби, разработчик из Алматы. Работаю с клиентами по всему Казахстану. Моя ERP ведёт цех выпечки в Астане, а через мой портал каждый день заказывают 70+ точек.
-                    </p>
-                    <a href="#contact" className="mt-8 inline-flex items-center gap-2 bg-black text-white px-8 py-4 text-base md:text-lg font-bold uppercase tracking-widest rounded-full hover:opacity-80 transition-opacity">
-                        Обсудить проект <i className="ri-arrow-down-line"></i>
-                    </a>
+            <main className="overflow-x-clip">
+                <section data-tint="#f5faf6" className="wrap pt-[22px] pb-[84px] md:pt-11 md:pb-[120px]">
+                    <p className="label">Разработка для производства</p>
+                    <h1 className="mt-2 max-w-[950px]">ERP для пекарни и цеха выпечки</h1>
+                    <div className="grid min-[961px]:grid-cols-[5fr_6fr] gap-11 min-[961px]:gap-[72px] items-center mt-[22px] md:mt-11">
+                        <div className="lead">
+                            <p>
+                                Заказы от кофеен, план производства, склад и маржа в одной системе. Делаю <mark>под ваш процесс</mark>, а не подгоняю вас под коробочную программу.
+                            </p>
+                            <p className="mt-4 md:mt-[22px]">
+                                Я Абзал Толемби, разработчик из Алматы. Работаю с клиентами по всему Казахстану. Моя ERP ведёт цех выпечки в Астане, а через мой портал <mark>каждый день заказывают 70+ точек</mark>.
+                            </p>
+                            <a href="#contact" className="btn w-full md:w-auto mt-8">Обсудить проект</a>
+                        </div>
+                        <LiveSummary />
+                    </div>
                 </section>
 
-                <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid-border bg-white mb-8 overflow-hidden fade-in-section">
-                    {MODULES.map((m, i) => (
-                        <div key={m.title} className={`p-6 md:p-8 lg:p-10 border-b-grid ${i % 3 !== 2 ? 'lg:border-r-grid' : ''} ${i % 2 === 0 ? 'md:border-r-grid lg:border-r-grid' : ''}`}>
-                            <i className={`${m.icon} text-3xl block mb-4 leading-none`}></i>
-                            <h2 className="text-lg md:text-xl font-bold uppercase mb-2">{m.title}</h2>
-                            <p className="text-sm md:text-base opacity-80 leading-relaxed font-medium">{m.text}</p>
-                        </div>
-                    ))}
+                <section data-tint="#f5faf6" className="wrap pb-[84px] md:pb-[130px]">
+                    <div className="rows">
+                        {MODULES.map((m) => (
+                            <div key={m.title}>
+                                <h2 className="text-[21px] leading-[1.35] tracking-[-0.018em]">{m.title}</h2>
+                                <p>{m.text}</p>
+                            </div>
+                        ))}
+                    </div>
                 </section>
 
-                <section className="grid-border bg-white p-6 md:p-12 mb-8 fade-in-section">
-                    <h2 className="text-2xl md:text-4xl font-bold uppercase tracking-tighter mb-6">Когда нужна своя система, а когда хватит готовой</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 text-base md:text-lg leading-relaxed font-medium">
-                        <div className="p-5 md:p-6 bg-black/5 rounded-2xl">
-                            <h3 className="text-sm font-bold uppercase tracking-widest mb-3">Хватит готового (iiko, 1С)</h3>
-                            <p>Одна точка или несколько, простые процессы, нет оптовых заказов от кофеен. Тогда разработка с нуля будет дороже, чем лицензии, и я скажу вам об этом на первом разборе.</p>
+                <section data-tint="#fff9f5" className="wrap pb-[84px] md:pb-[130px]">
+                    <h2 className="max-w-[760px]">Когда нужна своя система, а когда хватит готовой</h2>
+                    <div className="grid md:grid-cols-2 gap-5 md:gap-7 mt-7 md:mt-10">
+                        <div className="sheet p-6 md:p-9">
+                            <h3 className="mb-3">Хватит готового (iiko, 1С)</h3>
+                            <p>Одна точка или несколько, простые процессы, нет оптовых заказов от кофеен. Тогда разработка с нуля будет дороже, чем лицензии, и <mark>я скажу вам об этом на первом разборе</mark>.</p>
                         </div>
-                        <div className="p-5 md:p-6 bg-black text-white rounded-2xl">
-                            <h3 className="text-sm font-bold uppercase tracking-widest mb-3 opacity-70">Нужна своя система</h3>
+                        <div className="sheet p-6 md:p-9">
+                            <h3 className="mb-3">Нужна своя система</h3>
                             <p>Цех поставляет продукцию точкам, заказы идут в WhatsApp, есть дедлайны, свои техкарты и нужны личные кабинеты для клиентов. Готовые программы под это подстраивают с трудом.</p>
                         </div>
                     </div>
                 </section>
 
-                <section className="grid-border bg-white mb-8 overflow-hidden fade-in-section">
-                    <h2 className="p-6 md:px-12 md:py-8 border-b-grid text-xl md:text-2xl font-bold uppercase tracking-tighter">Что я уже сделал для производств</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2">
-                        {CASES.map((slug, i) => {
-                            const p = getProject(slug, 'ru')!;
-                            return (
-                                <Link
-                                    key={slug}
-                                    href={`/projects/${slug}`}
-                                    className={`group p-6 md:p-10 flex flex-col gap-5 hover:bg-black/5 transition-colors ${i === 0 ? 'border-b-grid md:border-b-0 md:border-r-grid' : ''}`}
-                                >
-                                    <div className="relative aspect-video rounded-lg overflow-hidden border border-black/10 bg-zinc-100">
-                                        <Image src={p.images[0]} alt={`${p.titleLines.join(' ')}: ${p.category}`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-                                    </div>
-                                    <div>
-                                        <span className="block text-xs font-bold uppercase tracking-widest opacity-50 mb-2">{p.category}</span>
-                                        <span className="flex items-center justify-between gap-4 text-2xl font-bold uppercase tracking-tight">
-                                            {p.titleLines.join(' ')}
-                                            <i className="ri-arrow-right-line group-hover:translate-x-1 transition-transform"></i>
-                                        </span>
-                                        <p className="mt-3 text-sm md:text-base opacity-80 leading-relaxed font-medium">{p.description}</p>
-                                    </div>
-                                </Link>
-                            );
-                        })}
+                <section data-tint="#f5f9ff" className="wrap pb-[84px] md:pb-[130px]">
+                    <h2>Что я уже сделал для производств</h2>
+                    <div className="grid md:grid-cols-2 gap-5 md:gap-7 mt-7 md:mt-10">
+                        {CASES.map((slug) => <ProjectTile key={slug} project={getProject(slug, 'ru')!} href={`/projects/${slug}`} withText />)}
                     </div>
                 </section>
 
-                <section className="grid-border bg-white mb-8 overflow-hidden fade-in-section">
-                    <h2 className="p-6 md:px-12 md:py-8 border-b-grid text-xl md:text-2xl font-bold uppercase tracking-tighter">Сколько стоит и сколько времени</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3">
-                        {PRICES.map((p, i) => (
-                            <div key={p.title} className={`p-6 md:p-10 ${i < PRICES.length - 1 ? 'border-b-grid md:border-b-0 md:border-r-grid' : ''}`}>
-                                <p className="text-3xl md:text-4xl font-bold tracking-tighter mb-3 whitespace-nowrap">{p.price}</p>
-                                <h3 className="text-base font-bold uppercase mb-2">{p.title}</h3>
-                                <p className="text-sm md:text-base opacity-80 leading-relaxed font-medium">{p.text}</p>
+                <section data-tint="#fcf7ff" className="wrap doc">
+                    <div>
+                        <h2>Сколько стоит и сколько времени</h2>
+                        <p className="mt-5">Первая версия от 2 недель, результат показываю каждую неделю. Точную цену называю после бесплатного разбора процесса.</p>
+                    </div>
+                    <div className="rows">
+                        {PRICES.map((p) => (
+                            <div key={p.title}>
+                                <p className="text-[26px] leading-tight font-bold tracking-[-0.026em] whitespace-nowrap">{p.price}</p>
+                                <div>
+                                    <h3>{p.title}</h3>
+                                    <p className="mt-1">{p.text}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
-                    <p className="p-6 md:px-12 md:py-6 border-t-grid text-base font-medium opacity-80">
-                        Первая версия от 2 недель, результат показываю каждую неделю. Точную цену называю после бесплатного разбора процесса.
-                    </p>
                 </section>
 
-                <section className="grid-border bg-white p-6 md:p-12 mb-8 fade-in-section">
-                    <h2 className="text-2xl md:text-4xl font-bold uppercase tracking-tighter mb-6">Частые вопросы</h2>
-                    <div className="divide-y divide-black/10">
+                <section data-tint="#f6f6f6" className="wrap doc">
+                    <h2>Частые вопросы</h2>
+                    <div className="border-b border-ink/15">
                         {BAKERY_FAQ.map((item) => (
-                            <details key={item.q} className="group py-4">
-                                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-lg md:text-xl font-bold">
+                            <details key={item.q} className="group border-t border-ink/15">
+                                <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[19px] md:text-[21px] leading-snug font-bold">
                                     {item.q}
-                                    <i className="ri-add-line text-2xl shrink-0 group-open:rotate-45 transition-transform"></i>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" className="w-7 shrink-0 stroke-blue stroke-[2.5] group-open:rotate-45 transition-transform" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
                                 </summary>
-                                <p className="mt-3 text-base md:text-lg leading-relaxed font-medium opacity-80 max-w-3xl">{item.a}</p>
+                                <p className="pb-6 max-w-3xl">{item.a}</p>
                             </details>
                         ))}
                     </div>
@@ -163,6 +146,6 @@ export default function BakeryLanding() {
             </main>
 
             <Footer />
-        </div>
+        </>
     );
 }

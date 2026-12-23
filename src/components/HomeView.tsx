@@ -1,35 +1,40 @@
 'use client';
 
 import { useState } from 'react';
-import Header from '@/components/Header';
-import Hero from '@/components/Hero';
-import Services from '@/components/Services';
-import Projects from '@/components/Projects';
-import Expertise from '@/components/Expertise';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import ScrollEffects from '@/components/ScrollEffects';
-import Lightbox from '@/components/Lightbox';
+import { getProject } from '@/data/projects';
+import { useLocale } from '@/i18n/LocaleProvider';
+import Header from './Header';
+import Hero from './Hero';
+import Services from './Services';
+import Projects from './Projects';
+import Expertise from './Expertise';
+import Contact from './Contact';
+import Footer from './Footer';
+import PageMotion from './PageMotion';
+import Lightbox, { type LightboxData } from './Lightbox';
 
 export default function HomeView() {
- const [lightboxData, setLightboxData] = useState<{images: string[], index: number} | null>(null);
+    const { locale } = useLocale();
+    const [lightbox, setLightbox] = useState<LightboxData | null>(null);
+    // The first-screen summary is a live copy of this Fabrika screen
+    const openLive = () => {
+        const { shots, name } = getProject('fabrika-erp', locale)!;
+        setLightbox({ shots, name, index: shots.findIndex((s) => s.src === '/fabrika-demo1.webp') });
+    };
 
- return (
- <div className="bg-transparent text-black font-sans min-h-screen transition-colors duration-300 relative">
- <ScrollEffects />
- <Lightbox data={lightboxData} onClose={() => setLightboxData(null)} />
-
- <Header />
-
- <main className="relative z-10 px-4 md:px-6 pt-4 md:pt-6">
- <Hero />
- <Services />
- <Projects onOpenLightbox={(images, index) => setLightboxData({images, index})} />
- <Expertise />
- <Contact />
- </main>
-
- <Footer />
- </div>
- );
+    return (
+        <>
+            <PageMotion />
+            <Lightbox data={lightbox} onClose={() => setLightbox(null)} />
+            <Header />
+            <main className="overflow-x-clip">
+                <Hero onOpenLive={openLive} />
+                <Services />
+                <Projects onOpen={setLightbox} />
+                <Expertise />
+                <Contact />
+            </main>
+            <Footer />
+        </>
+    );
 }
