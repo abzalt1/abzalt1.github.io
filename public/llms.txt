@@ -25,7 +25,7 @@
 
 ## Стек
 
-Next.js, React, TypeScript, Tailwind CSS, Supabase (PostgreSQL), Vercel, собственные VPS в Казахстане, интеграции с 1С.
+Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, собственные VPS в Казахстане, интеграции с 1С.
 
 ## Контакты
 

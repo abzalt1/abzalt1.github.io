@@ -77,12 +77,12 @@ export const projects: Project[] = [
         challenge: "Цех снабжает выпечкой и готовой едой 50+ точек. Учёт вели в Paloma, заказы от них принимали в WhatsApp, а по доставке не было никакой отчётности. Paloma — коробочная система, сделанная сразу для всех, и подстраивать под неё работу цеха было неудобно. Владельцу нужен был инструмент, который точно подходит под процессы именно его бизнеса.",
         stack: [
             { icon: "ri-nextjs-fill", name: "Next.js", info: "App Router, Server Actions и standalone-сборка для собственного сервера." },
-            { icon: "ri-database-2-fill", name: "Supabase", info: "PostgreSQL + Auth + Row Level Security для разграничения доступа по ролям." },
+            { icon: "ri-database-2-fill", name: "PostgreSQL", info: "База данных с разграничением доступа по ролям на уровне строк (Row Level Security)." },
             { icon: "ri-css3-fill", name: "Tailwind CSS", info: "Адаптивный интерфейс админки и мобильных кабинетов." },
             { icon: "ri-smartphone-line", name: "PWA / Web Push", info: "Установка на телефон, офлайн-режим и push-уведомления о заказах." },
             { icon: "ri-cloud-line", name: "Cloudflare R2", info: "Хранилище фото товаров и фотоотчётов курьеров." },
             { icon: "ri-printer-line", name: "Puppeteer PDF", info: "Серверная генерация накладных и отчётов для печати." },
-            { icon: "ri-server-line", name: "VPS / Nginx", info: "Хостинг в Астане, blue/green деплой через systemd и rate-limit на nginx." }
+            { icon: "ri-server-line", name: "VPS", info: "Сервер в Астане, blue/green деплой через systemd и rate-limit на nginx." }
         ]
     },
     {
@@ -153,11 +153,10 @@ export const projects: Project[] = [
         challenge: "Партнёрские кофейни присылали заказы в WhatsApp, и собирать их из переписки было неудобно. Дальше всё делали вручную: заявки переносили в 1С, а сводную для цеха составлял сотрудник. Нужен был портал, где точки сами оформляют заказ до дедлайна, заявка сразу уходит в 1С, а сводная для цеха формируется автоматически.",
         stack: [
             { icon: "ri-reactjs-fill", name: "React / Next.js", info: "App Router, SSR и API-роуты для серверной логики." },
-            { icon: "ri-database-2-fill", name: "Supabase", info: "PostgreSQL + Auth + Row Level Security для мультитенантной архитектуры." },
+            { icon: "ri-database-2-fill", name: "PostgreSQL", info: "Единая база для всех точек: Row Level Security показывает каждой только её данные." },
             { icon: "ri-css3-fill", name: "Tailwind CSS", info: "Утилитарная стилизация с mobile-first подходом." },
             { icon: "ri-exchange-fill", name: "1C Integration", info: "REST API для передачи заказов и приёма статусов из 1С." },
-            { icon: "ri-telegram-fill", name: "Telegram Bot API", info: "Автоматизированные уведомления о статусах заказов (отправка в 1С, ошибки)." },
-            { icon: "ri-triangle-fill", name: "Vercel", info: "Хостинг и автодеплой из GitHub." }
+            { icon: "ri-telegram-fill", name: "Telegram Bot API", info: "Автоматизированные уведомления о статусах заказов (отправка в 1С, ошибки)." }
         ]
     },
     {
@@ -219,13 +218,11 @@ export const projects: Project[] = [
             "Адаптация под телефоны и картинки под Retina-экраны."
         ],
         challenge: "Модели нужен был сайт, который выглядит как её съёмки: минимум интерфейса, крупные фото и видео, быстрая загрузка. Обновлять портфолио она хотела сама, прямо со смартфона, и без ежемесячной подписки на конструктор сайтов.",
-        link: "https://dilyara-portfoliov2.vercel.app/",
         stack: [
             { icon: "ri-reactjs-fill", name: "React", info: "Компонентный подход и быстрый рендеринг." },
             { icon: "ri-nextjs-fill", name: "Next.js", info: "Оптимизация производительности (SSG/SSR) и кастомные API-роуты для админ-панели." },
             { icon: "ri-css3-fill", name: "Tailwind CSS", info: "Детализированная кастомная стилизация." },
-            { icon: "ri-cloud-line", name: "Cloudflare R2", info: "S3-совместимое объектное хранилище для медиафайлов с нулевой стоимостью исходящего трафика." },
-            { icon: "ri-triangle-fill", name: "Vercel", info: "Хостинг и автоматизированный деплой с глобальной сетью доставки контента (Edge Network)." }
+            { icon: "ri-cloud-line", name: "Cloudflare R2", info: "S3-совместимое объектное хранилище для медиафайлов с нулевой стоимостью исходящего трафика." }
         ]
     }
 ];

@@ -46,7 +46,7 @@ const jsonLd = {
  jobTitle: "Full-stack developer of business systems",
  url: `${SITE_URL}/en`,
  sameAs: ["https://instagram.com/abzalt1.dev", "https://t.me/abzalt1"],
- knowsAbout: ["CRM", "ERP", "B2B portals", "Business process automation", "1C integration", "WhatsApp Business API", "Next.js", "Supabase"],
+ knowsAbout: ["CRM", "ERP", "B2B portals", "Business process automation", "1C integration", "WhatsApp Business API", "Next.js", "PostgreSQL"],
  },
  {
  "@type": "ProfessionalService",

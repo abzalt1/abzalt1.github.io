@@ -28,7 +28,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
         challenge: 'The kitchen supplies baked goods and ready meals to 50+ outlets. Accounting ran in a boxed system, orders came in over WhatsApp, and there was no reporting on deliveries at all. The boxed software was built for everyone at once, and bending the kitchen’s workflow around it was painful. The owner needed a tool that fits exactly how this business works.',
         stackInfo: [
             'App Router, Server Actions and a standalone build for a self-hosted server.',
-            'PostgreSQL + Auth + Row Level Security for role-based access.',
+            'Database with role-based access enforced by Row Level Security.',
             'Responsive admin panel and mobile accounts.',
             'Installable on phones, offline mode and push notifications for orders.',
             'Storage for product photos and courier photo reports.',
@@ -84,11 +84,10 @@ export const projectsEn: Record<string, ProjectTranslation> = {
         challenge: 'Partner coffee shops sent their orders over WhatsApp, and collecting them from chats was a mess. Everything after that was manual: orders were re-entered into 1C, and a staff member put together the summary for the kitchen. The goal was a portal where outlets place orders themselves before the cut-off, orders go straight into 1C, and the kitchen summary is generated automatically.',
         stackInfo: [
             'App Router, SSR and API routes for server logic.',
-            'PostgreSQL + Auth + Row Level Security for a multi-tenant architecture.',
+            'One database for all outlets: Row Level Security shows each one only its own data.',
             'Utility-first, mobile-first styling.',
             'REST API for sending orders to 1C and receiving statuses back.',
             'Automated notifications about order statuses (sent to 1C, errors).',
-            'Hosting and auto-deploys from GitHub.',
         ],
     },
     'urban-origin': {
