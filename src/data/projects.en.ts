@@ -48,7 +48,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
             'DTF print layout: logos from different deals share strips of film, small ones fill the gaps beside large ones. The app calculates two layouts, keeps the one that uses less film and exports a full-size PDF.',
             'Documents in one click: PDF quote, contract and specification in Word, invoice, waybill and acceptance act in Excel. No duplicate numbers, amounts in words, two legal entities: with and without VAT.',
             'Production: stages from purchasing to delivery, owner and deadline edited right in the table, everyone has their own task list.',
-            'Expenses via Telegram: an employee messages the bot “fabric at 3000, 500 m”, the bot works out the total and records it in the deal.',
+            'Expenses via Telegram: an employee messages the bot “fabric at 6400, 100 m”, the bot works out the total and records it in the deal.',
             'MoySklad: a deal creates an order there with the same number, status changes go there automatically, payments and debt are read back. The link runs through a separate service that only lets approved actions through and can’t delete anything.',
             'History: 270+ orders from MoySklad and 300+ old specifications with sketches moved into the app. The archive is searchable, and an old order can be repeated.',
             'Mobile: the app installs to the home screen, and tables turn into cards.',
